@@ -1,0 +1,1833 @@
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portale UAS — Nucleo GEV Inverno e Monteleone (PV)</title>
+  <style>
+    :root {
+      --gev-red: #D60000;
+      --gev-red-dark: #A30000;
+      --gev-green: #007A33;
+      --gev-green-dark: #005724;
+      --gev-gold: #C2C12D;
+      --gev-gold-dark: #9A991B;
+      --drone-teal: #5F9E92;
+      --drone-dark: #1E3F35;
+      --bg-page: #F4F6F4;
+      --bg-card: #FFFFFF;
+      --text-main: #1A221D;
+      --text-muted: #526058;
+      --border: #D4DDD7;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(26, 34, 29, 0.06);
+      --shadow-lg: 0 12px 32px rgba(26, 34, 29, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER ISTITUZIONALE */
+    .site-header {
+      background: linear-gradient(135deg, var(--gev-red) 0%, var(--gev-red-dark) 58%, var(--gev-green-dark) 100%);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--gev-gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .logo-box {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.28));
+    }
+    .header-center {
+      flex: 1;
+      min-width: 240px;
+      text-align: center;
+    }
+    .header-center .ente {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F6F6B6;
+    }
+    .header-center h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 4px 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    }
+    .header-center .sub {
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+    .header-badges {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .h-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(194,193,45,0.75);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* TOOLBAR UTILITY */
+    .utility-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .utility-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gev-green);
+      margin-right: 6px;
+    }
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* NAVIGAZIONE TAB */
+    .tabs-bar {
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .tabs-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      background: #EDF2EE;
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: var(--gev-green);
+      color: #FFFFFF;
+      border-color: var(--gev-green-dark);
+      box-shadow: 0 2px 8px rgba(0, 122, 51, 0.25);
+    }
+
+    /* MAIN */
+    .main-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FAFBF9;
+    }
+    .card-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gev-green-dark);
+    }
+    .card-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .card-body { padding: 18px 20px; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 4px 9px; font-size: 0.74rem; border-radius: 7px; }
+    .btn-red { background: var(--gev-red); color: #fff; }
+    .btn-red:hover { background: var(--gev-red-dark); }
+    .btn-green { background: var(--gev-green); color: #fff; }
+    .btn-green:hover { background: var(--gev-green-dark); }
+    .btn-gold { background: var(--gev-gold); color: #1A221D; }
+    .btn-gold:hover { background: var(--gev-gold-dark); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover { background: #EDF2EE; }
+    .btn-danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    .btn-danger:hover { background: #FECACA; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gev-green);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.red { border-top-color: var(--gev-red); }
+    .kpi.gold { border-top-color: var(--gev-gold-dark); }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0 2px;
+    }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* TABELLE */
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th {
+      background: #EFF3F0;
+      color: #243329;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E6ECE8;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #F7FAF8; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-warn { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
+    .badge-exp { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .badge-info { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
+
+    /* REGOLAMENTO PUBBLICO */
+    .reg-hero {
+      background: linear-gradient(120deg, #F7FAF8 0%, #FFFFFF 100%);
+      border-left: 5px solid var(--gev-red);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .reg-search {
+      width: 100%;
+      max-width: 440px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .reg-search:focus { border-color: var(--gev-green); box-shadow: 0 0 0 3px rgba(0,122,51,0.12); }
+    .reg-article {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gev-green);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+    }
+    .reg-article h3 {
+      font-size: 0.98rem;
+      color: var(--gev-green-dark);
+      margin-bottom: 6px;
+    }
+    .reg-article p, .reg-article li {
+      font-size: 0.88rem;
+      color: #2A342E;
+      margin-bottom: 6px;
+    }
+    .reg-article ul { padding-left: 20px; }
+
+    /* FORM GRID */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .info-box {
+      background: #F7FAF8;
+      border: 1px solid #E2EAE4;
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .info-box span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .info-box strong { font-size: 0.9rem; color: var(--text-main); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 19, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-header {
+      background: var(--gev-green-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gev-gold);
+    }
+    .modal-header h3 { font-size: 1rem; font-weight: 800; }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 0.75rem; font-weight: 700; color: #314237; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 8px 10px;
+      border: 1px solid #C5D1C9;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gev-green);
+      box-shadow: 0 0 0 3px rgba(0,122,51,0.12);
+    }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #FAFBF9;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ALLEGATO B PRINT SHEET */
+    #allegato-b-print-area { display: none; }
+    .ab-sheet {
+      background: #FFFFFF;
+      color: #000000;
+      padding: 28px;
+      max-width: 820px;
+      margin: 0 auto;
+      border: 2px solid #1E3F35;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .ab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gev-red);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .ab-title { text-align: center; flex: 1; }
+    .ab-title h2 { font-size: 16px; color: #000; text-transform: uppercase; }
+    .ab-title h3 { font-size: 13px; color: var(--gev-green-dark); margin: 3px 0; }
+    .ab-title p { font-size: 11px; color: #333; }
+    .ab-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+    .ab-table td, .ab-table th {
+      border: 1px solid #333;
+      padding: 8px 10px;
+      text-align: left;
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .ab-table .lbl { font-weight: bold; background: #F0F3F1 !important; width: 26%; }
+    .ab-signatures {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 38px;
+      font-size: 12px;
+    }
+    .ab-sig-box { flex: 1; text-align: center; }
+    .ab-sig-line {
+      border-bottom: 1px solid #000;
+      height: 36px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-style: italic;
+      font-size: 13px;
+    }
+    .ab-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid #999;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #444;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #1A221D;
+      color: #DCE4DE;
+      border-top: 4px solid var(--gev-gold);
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .footer-inner strong { color: #F6F6B6; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1A221D;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gev-gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .header-inner { justify-content: center; text-align: center; }
+      .ab-signatures { flex-direction: column; gap: 20px; }
+    }
+
+    /* STAMPA */
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      body.printing-allegato-b > *:not(#allegato-b-print-area) { display: none !important; }
+      body.printing-allegato-b #allegato-b-print-area { display: block !important; }
+      .card { box-shadow: none !important; border: 1px solid #999 !important; }
+      .ab-sheet { border: 1px solid #000 !important; padding: 14px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER ISTITUZIONALE CON LOGHI SVG FEDELI -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- LOGO PRINCIPALE GEV (sfondo rosso, bordo oro, Lombardia verde) -->
+      <div class="logo-box" title="Nucleo G.E.V. di Inverno e Monteleone">
+        <svg width="92" height="92" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Nucleo GEV Inverno e Monteleone">
+          <defs>
+            <path id="topArc" d="M 24,100 A 76,76 0 1,1 176,100" />
+            <path id="bottomArc" d="M 180,108 A 80,80 0 0,1 20,108" />
+          </defs>
+          <!-- Bordo esterno nero e anello oro oliva -->
+          <circle cx="100" cy="100" r="97" fill="#C2C12D" stroke="#111111" stroke-width="4" />
+          <!-- Sfondo rosso istituzionale -->
+          <circle cx="100" cy="100" r="68" fill="#D60000" stroke="#111111" stroke-width="2.5" />
+          <!-- Sagoma Regione Lombardia verde -->
+          <path d="M98,42 L106,46 L112,56 L124,52 L131,62 L139,66 L136,78 L148,88 L158,94 L152,108 L140,114 L138,128 L124,132 L114,142 L98,136 L86,144 L76,136 L68,130 L56,126 L54,112 L46,104 L52,92 L62,84 L60,72 L72,64 L84,60 L90,48 Z"
+                fill="#007A33" stroke="#E5E44D" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Bollino centrale GEV Lombardia -->
+          <circle cx="100" cy="96" r="21" fill="#FFFFFF" stroke="#005724" stroke-width="1.5" />
+          <circle cx="100" cy="96" r="16" fill="#007A33" />
+          <text x="100" y="93" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="Arial, sans-serif">G.E.V.</text>
+          <text x="100" y="102" text-anchor="middle" fill="#F6F6B6" font-size="5.6" font-weight="700" font-family="Arial, sans-serif">LOMBARDIA</text>
+          <!-- Scritte curve -->
+          <text fill="#111111" font-size="11.2" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.4">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">NUCLEO G.E.V. DI INVERNO E MONTELEONE</textPath>
+          </text>
+          <text fill="#111111" font-size="10.8" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.6">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SERVIZIO DI VIGILANZA ECOLOGICA</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- TITOLO E RIFERIMENTI NORMATIVI -->
+      <div class="header-center">
+        <div class="ente">Comune di Inverno e Monteleone (PV)</div>
+        <h1>Nucleo GEV — Reparto UAS (Droni)</h1>
+        <div class="sub">Regolamento Pubblico e Registro delle Operazioni di Volo (Guardie Ecologiche Volontarie)</div>
+        <div class="header-badges">
+          <span class="h-badge">Delibera del C.C. N. 36 del 25/11/2026</span>
+          <span class="h-badge">REG. INT. N. PRCC-90-2026</span>
+          <span class="h-badge">Reg. (UE) 2019/947 • UAS.SPEC.050</span>
+        </div>
+      </div>
+
+      <!-- LOGO REPARTO DRONI (esagonale verde-ottanio, bordo oro-oliva) -->
+      <div class="logo-box" title="Gruppo Droni GEV Inverno e Monteleone - PV">
+        <svg width="92" height="92" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Gruppo Droni GEV">
+          <!-- Esagono esterno bordo oro-oliva -->
+          <polygon points="100,6 184,52 184,158 100,204 16,158 16,52" fill="#1E3F35" stroke="#8C9B2A" stroke-width="7" stroke-linejoin="round" />
+          <!-- Cielo verde-ottanio superiore -->
+          <polygon points="100,15 176,56 176,118 24,118 24,56" fill="#5F9E92" />
+          <!-- Montagne stilizzate -->
+          <polygon points="24,118 68,78 108,118" fill="#8C9B2A" />
+          <polygon points="56,90 68,78 79,89 72,93 64,89" fill="#FFFFFF" />
+          <polygon points="94,118 142,74 176,110 176,118" fill="#707D20" />
+          <polygon points="130,85 142,74 154,86 146,89 138,85" fill="#FFFFFF" />
+          <!-- Fascia scura inferiore -->
+          <polygon points="24,114 176,114 176,154 100,196 24,154" fill="#1E3F35" />
+          <!-- Bollino GEV Lombardia in alto -->
+          <circle cx="100" cy="30" r="10" fill="#FFFFFF" />
+          <circle cx="100" cy="30" r="8" fill="#007A33" />
+          <!-- Drone bianco stilizzato con gimbal -->
+          <g transform="translate(0, 6)">
+            <rect x="24" y="42" width="52" height="5" rx="2.5" fill="#112620" />
+            <rect x="124" y="42" width="52" height="5" rx="2.5" fill="#112620" />
+            <rect x="46" y="46" width="8" height="14" rx="2" fill="#FFFFFF" />
+            <rect x="146" y="46" width="8" height="14" rx="2" fill="#FFFFFF" />
+            <path d="M40,62 C40,56 160,56 160,62 L152,72 C136,78 64,78 48,72 Z" fill="#FFFFFF" stroke="#1E3F35" stroke-width="2" />
+            <circle cx="92" cy="66" r="2.2" fill="#1E3F35" />
+            <circle cx="100" cy="66" r="2.2" fill="#1E3F35" />
+            <circle cx="108" cy="66" r="2.2" fill="#1E3F35" />
+            <!-- Carrello atterraggio -->
+            <path d="M74,76 L64,108 M126,76 L136,108" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <!-- Gimbal -->
+            <rect x="90" y="78" width="20" height="18" rx="4" fill="#FFFFFF" stroke="#1E3F35" stroke-width="2" />
+            <circle cx="100" cy="88" r="5" fill="#1E3F35" />
+            <circle cx="100" cy="88" r="2" fill="#5F9E92" />
+          </g>
+          <!-- Testo stemma -->
+          <text x="100" y="128" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Arial, sans-serif" letter-spacing="1.2">GRUPPO</text>
+          <text x="100" y="153" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">DRONI</text>
+          <text x="100" y="168" text-anchor="middle" fill="#F2F4E6" font-size="9.5" font-weight="700" font-family="Arial, sans-serif">GEV INVERNO E</text>
+          <text x="100" y="179" text-anchor="middle" fill="#F2F4E6" font-size="9.5" font-weight="700" font-family="Arial, sans-serif">MONTELEONE</text>
+          <text x="100" y="191" text-anchor="middle" fill="#C2C12D" font-size="10.5" font-weight="900" font-family="Arial, sans-serif">— PV —</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- UTILITY BAR -->
+  <div class="utility-bar no-print">
+    <div class="utility-inner">
+      <div>
+        <span class="status-dot"></span>
+        <span id="save-status">Salvataggio automatico attivo in locale (<span class="mono">gev_inverno_uas_db_v1</span>)</span>
+      </div>
+      <div class="utility-actions">
+        <button class="btn btn-outline btn-sm" onclick="exportJSON()">&#8681; Backup JSON</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          &#8679; Importa JSON
+          <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;" />
+        </label>
+        <button class="btn btn-gold btn-sm" onclick="exportActiveCSV()">&#128196; Esporta CSV</button>
+        <button class="btn btn-red btn-sm" onclick="printCurrentView()">&#128424; Stampa / PDF</button>
+        <button class="btn btn-danger btn-sm" onclick="resetDatabase()">Ripristina Dati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DI NAVIGAZIONE TAB -->
+  <nav class="tabs-bar no-print">
+    <div class="tabs-inner" id="tabs-nav"></div>
+  </nav>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <main class="main-container" id="tab-content"></main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div>
+        <strong>Comune di Inverno e Monteleone (PV)</strong> — Nucleo GEV (Guardie Ecologiche Volontarie) — Reparto UAS
+      </div>
+      <div>
+        Portale creato dal <strong>Team Dron Flight</strong> per il Nucleo GEV di Inverno e Monteleone (PV)
+      </div>
+    </div>
+  </footer>
+
+  <!-- AREA DEDICATA ALLA STAMPA DELL'ALLEGATO B (MODULO MISSIONE) -->
+  <div id="allegato-b-print-area"></div>
+
+  <!-- MODAL FORM GENERICO -->
+  <div class="modal-overlay no-print" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modifica</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="modal-form" onsubmit="handleModalSubmit(event)" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="modal-body">
+          <div class="form-grid" id="modal-fields"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Annulla</button>
+          <button type="submit" class="btn btn-green">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast no-print" id="toast">Salvato</div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAZIONE E STATO (localStorage: gev_inverno_uas_db_v1)
+    // =========================================================================
+    const STORAGE_KEY = 'gev_inverno_uas_db_v1';
+
+    const TABS = [
+      { id: 'regolamento', label: '1. Regolamento Pubblico' },
+      { id: 'riepilogo', label: '2. Riepilogo / Dashboard' },
+      { id: 'operatore', label: '3. Operatore' },
+      { id: 'droni', label: '4. Droni' },
+      { id: 'personale', label: '5. Personale' },
+      { id: 'titoli', label: '6. Titoli' },
+      { id: 'voli', label: '7. Voli (Allegato B)' },
+      { id: 'manutenzioni', label: '8. Manutenzioni' },
+      { id: 'eventi', label: '9. Eventi' }
+    ];
+
+    const REGOLAMENTO_ARTICOLI = [
+      {
+        num: 'Art. 1',
+        titolo: 'Finalità e ambito di applicazione',
+        testo: `Il presente Regolamento disciplina le modalità di impiego, gestione, sicurezza e tracciabilità dei Sistemi Aeromobili a Pilotaggio Remoto (UAS/Droni) in dotazione al Nucleo di Vigilanza Ambientale — Guardie Ecologiche Volontarie (GEV) del Comune di Inverno e Monteleone (PV), in conformità al Regolamento di Esecuzione (UE) 2019/947, ai requisiti nazionali ENAC e alla Delibera del Consiglio Comunale N. 36 del 25/11/2026 (REG. INT. N. PRCC-90-2026).`
+      },
+      {
+        num: 'Art. 2',
+        titolo: 'Definizioni e flotta assegnata',
+        testo: `Per "Reparto UAS" si intende la sezione specialistica del Nucleo GEV autorizzata all'impiego di droni per finalità istituzionali di vigilanza ecologica, tutela ambientale, prevenzione incendi, ricerca persone e supporto alla Protezione Civile. La flotta principale comprende il velivolo DJI Matrice 4T Thermal (identificativo M4T-GEV) equipaggiato con sensori ottici e termici, batterie intelligenti e kit di sicurezza/identificazione remota attiva.`
+      },
+      {
+        num: 'Art. 3',
+        titolo: 'Requisiti dei Piloti e degli Osservatori',
+        testo: `Ogni missione deve essere condotta da un Pilota remoto regolarmente iscritto al Registro Personale del Nucleo GEV e in possesso di idonei titoli in corso di validità (es. Attestato A1/A3, A2, STS-01/STS-02, abilitazioni CRM/COM ove richieste). Quando lo scenario operativo o la sicurezza lo impongano, il pilota è coadiuvato da un Osservatore dedicato incaricato di mantenere la consapevolezza situazionale dell'area circostante e dello spazio aereo.`
+      },
+      {
+        num: 'Art. 4',
+        titolo: 'Procedure Operative e Autorizzazioni',
+        testo: `Prima di ogni decollo il Pilota effettua la verifica dello spazio aereo (portale D-Flight, eventuali NOTAM e zone geografiche UAS), delle condizioni meteorologiche, della carica delle batterie e dell'integrità strutturale del mezzo. Le missioni devono rispettare le condizioni indicate nelle Dichiarazioni e Autorizzazioni Operative attive riportate nella scheda Operatore.`
+      },
+      {
+        num: 'Art. 5',
+        titolo: 'Registro delle Operazioni di Volo (Logbook — Allegato B)',
+        testo: `Ogni operazione di volo deve essere obbligatoriamente registrata nell'Allegato B (Logbook) indicando: numero di missione, data, comune, ente richiedente, coordinate/località, orario di decollo e atterraggio, durata, pilota remoto, eventuale osservatore, drone utilizzato, numero di batterie impiegate, finalità, esito, anomalie ed eventuali note operative. Il modulo stampato è sottoscritto dal Pilota UAS e dal Responsabile del Reparto UAS.`
+      },
+      {
+        num: 'Art. 6',
+        titolo: 'Manutenzione e Conservazione Dati (min. 3 anni)',
+        testo: `Gli interventi di manutenzione ordinaria, straordinaria e sostituzione componenti (eliche, batterie, aggiornamenti firmware) sono annotati nell'apposito registro. Ai sensi dei punti UAS.SPEC.050 e UAS.SPEC.090 del Reg. (UE) 2019/947, tutte le registrazioni relative a personale, voli, manutenzioni ed eventi sono conservate per un periodo minimo di 3 anni dalla data dell'evento o della cessazione del rapporto.`
+      },
+      {
+        num: 'Art. 7',
+        titolo: 'Sicurezza e Gestione Eventi Insoliti',
+        testo: `Qualsiasi anomalia tecnica, inconveniente operativo, mancata separazione o incidente deve essere gestito con priorità assoluta per la tutela delle persone e dei beni. L'evento va registrato tempestivamente nella sezione Eventi del portale e segnalato al Responsabile del Reparto UAS e, ove previsto dalla normativa vigente, alle autorità competenti (ENAC/ANSV).`
+      },
+      {
+        num: 'Art. 8',
+        titolo: 'Trasparenza e Accesso agli Atti',
+        testo: `Il presente Regolamento costituisce parte pubblica del portale e ne è garantita la libera consultazione ai cittadini e agli enti sovraordinati nel rispetto dei principi di trasparenza amministrativa e tutela dei dati personali (Reg. UE 2016/679 - GDPR).`
+      }
+    ];
+
+    const defaultData = {
+      operatore: {
+        denominazione: 'Comune di Inverno e Monteleone — Nucleo GEV',
+        codiceOperatore: 'ITA-GEV-PV-0036',
+        sedeLegale: 'Piazza Unità d’Italia 1, 27010 Inverno e Monteleone (PV)',
+        responsabile: 'Capizzi Luigi',
+        email: 'gev.droni@comune.invernoemonteleone.pv.it',
+        telefono: '0382 000000',
+        assicurazione: 'Polizza Enti Pubblici / RC UAS — Scad. 2027-11-25',
+        dichiarazioni: [
+          {
+            id: 'dic-1',
+            tipo: 'Regolamento Interno UAS',
+            numero: 'PRCC-90-2026 (Del. C.C. 36/2026)',
+            validaDal: '2026-11-25',
+            validaFinoAl: '2028-11-25',
+            condizioni: 'Volo istituzionale per vigilanza ecologica e supporto PC'
+          }
+        ]
+      },
+      droni: [
+        {
+          id: 'dr-1',
+          nome: 'M4T-GEV',
+          marcaModello: 'DJI Matrice 4T Thermal',
+          matricola: '1581F4TGEV202601',
+          classe: 'C2 / Kit C5 FTU',
+          pesoKg: '1.22',
+          remoteId: 'Sì',
+          inServizioDal: '2026-11-25',
+          fuoriServizioDal: '',
+          note: 'Drone principale reparto UAS con termocamera radiometrica'
+        }
+      ],
+      personale: [
+        {
+          id: 'per-1',
+          nome: 'Capizzi Luigi',
+          ruolo: 'Pilota remoto / Responsabile Reparto UAS',
+          contatto: 'gev.droni@comune.invernoemonteleone.pv.it',
+          dal: '2026-01-01',
+          uscita: '',
+          note: 'Abilitato operazioni istituzionali Nucleo GEV'
+        }
+      ],
+      titoli: [
+        {
+          id: 'tit-1',
+          personaId: 'per-1',
+          titolo: 'Attestato A1/A3 + A2 + STS-01/02',
+          numero: 'IT-RP-GEV-2026-01',
+          rilasciatoDa: 'ENAC',
+          data: '2024-02-01',
+          scadenza: '2029-02-01',
+          note: 'Archivio digitale Reparto UAS'
+        },
+        {
+          id: 'tit-2',
+          personaId: 'per-1',
+          titolo: 'Corso CRM / COM Operativo',
+          numero: 'IT-CRM-2025-112',
+          rilasciatoDa: 'Centro Addestramento Riconosciuto',
+          data: '2025-02-10',
+          scadenza: '2027-02-10',
+          note: 'Aggiornamento biennale'
+        }
+      ],
+      voli: [
+        {
+          id: 'vol-1',
+          numMissione: 'MIS-2026-002',
+          data: '2026-12-22',
+          comune: 'Inverno e Monteleone',
+          enteRichiedente: 'Comune di Inverno e Monteleone',
+          coordinate: '45°12\'N 9°23\'E — Territorio comunale',
+          oraDecollo: '12:08',
+          oraAtterraggio: '12:34',
+          durataMin: '26',
+          pilotaId: 'per-1',
+          osservatore: '-',
+          droneId: 'dr-1',
+          matricola: '1581F4TGEV202601',
+          batterie: '1',
+          attivita: 'Ricognizione ambientale e controllo territorio',
+          categoria: 'Open / STS-01',
+          dichiarazioneId: 'dic-1',
+          altezzaMax: '45',
+          esito: 'Completata regolarmente',
+          eventoInsolito: 'No',
+          anomalie: 'Nessuna',
+          note: '-'
+        }
+      ],
+      manutenzioni: [
+        {
+          id: 'man-1',
+          data: '2026-12-01',
+          droneId: 'dr-1',
+          oreVolo: '4.5',
+          tipo: 'Controllo pre-operativo e firmware',
+          intervento: 'Ispezione eliche, calibrazione IMU/bussola, test batteria intelligente #1',
+          partiSostituite: 'Nessuna',
+          eseguitoDa: 'Capizzi Luigi',
+          tornaInServizio: 'Sì',
+          prossimaScadenza: '2027-03-01'
+        }
+      ],
+      eventi: []
+    };
+
+    let state = loadState();
+    let activeTab = 'regolamento';
+    let regSearchQuery = '';
+    let modalCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        return JSON.parse(raw);
+      } catch {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState(msg = 'Dati salvati automaticamente') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast(msg);
+      } catch {
+        showToast('Errore nel salvataggio locale');
+      }
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '-' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function esc(v) {
+      if (v === null || v === undefined) return '';
+      return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function addYears(dateStr, years = 3) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d)) return '—';
+      d.setFullYear(d.getFullYear() + years);
+      return d.toISOString().split('T')[0];
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + 'T00:00:00');
+      if (isNaN(target)) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function expiryBadge(dateStr) {
+      const days = daysUntil(dateStr);
+      if (days === null) return '<span style="color:#777;">—</span>';
+      if (days < 0) return `<span class="badge badge-exp">${dateStr} (SCADUTO ${Math.abs(days)}g fa)</span>`;
+      if (days <= 60) return `<span class="badge badge-warn">${dateStr} (${days}g)</span>`;
+      return `<span class="badge badge-ok">${dateStr} (${days}g)</span>`;
+    }
+
+    function getDrone(id) { return state.droni.find(d => d.id === id); }
+    function getPersona(id) { return state.personale.find(p => p.id === id); }
+
+    let toastTimer;
+    function showToast(txt) {
+      const el = document.getElementById('toast');
+      el.textContent = txt;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // =========================================================================
+    // RENDER PRINCIPALE
+    // =========================================================================
+    function renderTabs() {
+      const nav = document.getElementById('tabs-nav');
+      nav.innerHTML = TABS.map(t =>
+        `<button class="tab-btn ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+      ).join('');
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      render();
+    }
+
+    function render() {
+      renderTabs();
+      const el = document.getElementById('tab-content');
+      switch (activeTab) {
+        case 'regolamento': el.innerHTML = renderRegolamento(); break;
+        case 'riepilogo': el.innerHTML = renderRiepilogo(); break;
+        case 'operatore': el.innerHTML = renderOperatore(); break;
+        case 'droni': el.innerHTML = renderDroni(); break;
+        case 'personale': el.innerHTML = renderPersonale(); break;
+        case 'titoli': el.innerHTML = renderTitoli(); break;
+        case 'voli': el.innerHTML = renderVoli(); break;
+        case 'manutenzioni': el.innerHTML = renderManutenzioni(); break;
+        case 'eventi': el.innerHTML = renderEventi(); break;
+      }
+    }
+
+    // 1. REGOLAMENTO PUBBLICO
+    function renderRegolamento() {
+      const q = regSearchQuery.trim().toLowerCase();
+      const filtered = REGOLAMENTO_ARTICOLI.filter(a =>
+        !q || a.num.toLowerCase().includes(q) || a.titolo.toLowerCase().includes(q) || a.testo.toLowerCase().includes(q)
+      );
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Regolamento Pubblico per l’uso dei Droni (UAS)</h2>
+              <p>REG. INT. N. PRCC-90-2026 &bull; Delibera del C.C. N. 36 del 25/11/2026 &bull; Comune di Inverno e Monteleone (PV)</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-red" onclick="printCurrentView()">&#128424; Stampa Regolamento</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="reg-hero">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:0.75rem; font-weight:800; color:var(--gev-red); text-transform:uppercase;">Documento Pubblico di Consultazione</div>
+                  <div style="font-size:1.05rem; font-weight:800; margin-top:2px;">Nucleo di Vigilanza Ambientale (GEV) — Reparto UAS</div>
+                </div>
+                <input type="text" class="reg-search no-print" placeholder="Cerca negli articoli del regolamento..." value="${esc(regSearchQuery)}" oninput="regSearchQuery=this.value; renderRegolamentoResults();" />
+              </div>
+            </div>
+            <div id="reg-articles-list">
+              ${buildArticlesHtml(filtered)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildArticlesHtml(list) {
+      if (!list.length) return '<p style="color:#666; padding:12px 0;">Nessun articolo trovato per la ricerca effettuata.</p>';
+      return list.map(a => `
+        <div class="reg-article">
+          <h3>${esc(a.num)} — ${esc(a.titolo)}</h3>
+          <p>${esc(a.testo)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRegolamentoResults() {
+      const q = regSearchQuery.trim().toLowerCase();
+      const filtered = REGOLAMENTO_ARTICOLI.filter(a =>
+        !q || a.num.toLowerCase().includes(q) || a.titolo.toLowerCase().includes(q) || a.testo.toLowerCase().includes(q)
+      );
+      const box = document.getElementById('reg-articles-list');
+      if (box) box.innerHTML = buildArticlesHtml(filtered);
+    }
+
+    // 2. RIEPILOGO / DASHBOARD
+    function renderRiepilogo() {
+      const totalVoli = state.voli.length;
+      const totalMin = state.voli.reduce((s, v) => s + (parseFloat(v.durataMin) || 0), 0);
+      const voliEvento = state.voli.filter(v => v.eventoInsolito === 'Sì').length;
+      const voliIncompleti = state.voli.filter(v => !v.pilotaId || !v.droneId).length;
+      const titoliAlert = state.titoli.filter(t => { const d = daysUntil(t.scadenza); return d !== null && d <= 60; }).length;
+      const manAlert = state.manutenzioni.filter(m => { const d = daysUntil(m.prossimaScadenza); return d !== null && d <= 60; }).length;
+
+      const droneRows = state.droni.map(d => {
+        const vv = state.voli.filter(v => v.droneId === d.id);
+        const mm = vv.reduce((s, v) => s + (parseFloat(v.durataMin) || 0), 0);
+        const lastV = vv.map(v => v.data).filter(Boolean).sort().pop() || '—';
+        const lastM = state.manutenzioni.filter(m => m.droneId === d.id).map(m => m.data).filter(Boolean).sort().pop() || '—';
+        const evCount = state.eventi.filter(e => e.droneId === d.id).length;
+        return `
+          <tr>
+            <td><strong>${esc(d.nome)}</strong> <span style="color:#666; font-size:0.75rem;">(${esc(d.marcaModello)})</span></td>
+            <td class="text-center">${vv.length}</td>
+            <td class="text-center">${(mm / 60).toFixed(2)} h</td>
+            <td class="text-center">${lastV}</td>
+            <td class="text-center">${lastM}</td>
+            <td class="text-center">${evCount > 0 ? `<span class="badge badge-warn">${evCount}</span>` : `<span class="badge badge-ok">0</span>`}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Voli registrati</div>
+            <div class="kpi-val">${totalVoli}</div>
+            <div class="kpi-sub">Operazioni in Logbook</div>
+          </div>
+          <div class="kpi gold">
+            <div class="kpi-label">Ore di volo totali</div>
+            <div class="kpi-val">${(totalMin / 60).toFixed(1)} h</div>
+            <div class="kpi-sub">${totalMin} minuti complessivi</div>
+          </div>
+          <div class="kpi red">
+            <div class="kpi-label">Voli con evento insolito</div>
+            <div class="kpi-val">${voliEvento}</div>
+            <div class="kpi-sub">Segnalati come "Sì"</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Voli senza pilota / drone</div>
+            <div class="kpi-val">${voliIncompleti}</div>
+            <div class="kpi-sub">${voliIncompleti === 0 ? 'Tutti i record completi' : 'Verificare campi mancanti'}</div>
+          </div>
+          <div class="kpi ${(titoliAlert + manAlert) > 0 ? 'red' : ''}">
+            <div class="kpi-label">Avvisi scadenze (60g)</div>
+            <div class="kpi-val">${titoliAlert + manAlert}</div>
+            <div class="kpi-sub">Titoli: ${titoliAlert} &bull; Manutenzioni: ${manAlert}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Riepilogo per Drone</h2>
+              <p>Statistiche aggiornate automaticamente da Voli, Manutenzioni ed Eventi.</p>
+            </div>
+            <button class="btn btn-green btn-sm no-print" onclick="switchTab('voli')">Vai al Logbook Voli &rarr;</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Drone</th>
+                  <th class="text-center">Voli</th>
+                  <th class="text-center">Ore di volo</th>
+                  <th class="text-center">Ultimo volo</th>
+                  <th class="text-center">Ultima manutenzione</th>
+                  <th class="text-center">Eventi</th>
+                </tr>
+              </thead>
+              <tbody>${droneRows || '<tr><td colspan="6" class="text-center">Nessun drone registrato.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. OPERATORE
+    function renderOperatore() {
+      const o = state.operatore;
+      const rows = (o.dichiarazioni || []).map(d => `
+        <tr>
+          <td><strong>${esc(d.tipo)}</strong></td>
+          <td class="mono">${esc(d.numero)}</td>
+          <td class="text-center">${esc(d.validaDal)}</td>
+          <td class="text-center">${expiryBadge(d.validaFinoAl)}</td>
+          <td>${esc(d.condizioni)}</td>
+          <td class="text-right no-print" style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="openDichModal('${d.id}')">Modifica</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('dichiarazioni','${d.id}')">Elimina</button>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Dati Istituzionali Operatore UAS</h2>
+              <p>Comune di Inverno e Monteleone — Nucleo GEV</p>
+            </div>
+            <button class="btn btn-green no-print" onclick="openOperatoreModal()">Modifica Dati</button>
+          </div>
+          <div class="card-body">
+            <div class="info-grid">
+              <div class="info-box"><span>Denominazione</span><strong>${esc(o.denominazione)}</strong></div>
+              <div class="info-box"><span>Codice Operatore</span><strong class="mono">${esc(o.codiceOperatore)}</strong></div>
+              <div class="info-box"><span>Responsabile Reparto UAS</span><strong>${esc(o.responsabile)}</strong></div>
+              <div class="info-box"><span>Sede Legale</span><strong>${esc(o.sedeLegale)}</strong></div>
+              <div class="info-box"><span>Email / Telefono</span><strong>${esc(o.email)} • ${esc(o.telefono)}</strong></div>
+              <div class="info-box"><span>Copertura Assicurativa</span><strong>${esc(o.assicurazione)}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Dichiarazioni e Autorizzazioni Operative</h2>
+              <p>Giorni alla scadenza calcolati automaticamente.</p>
+            </div>
+            <button class="btn btn-green no-print" onclick="openDichModal()">+ Aggiungi</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Numero / Riferimento</th>
+                  <th class="text-center">Valida dal</th>
+                  <th class="text-center">Valida fino al</th>
+                  <th>Condizioni da rispettare</th>
+                  <th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="6" class="text-center">Nessuna dichiarazione presente.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. DRONI
+    function renderDroni() {
+      const rows = state.droni.map(d => `
+        <tr>
+          <td><strong>${esc(d.nome)}</strong></td>
+          <td>${esc(d.marcaModello)}</td>
+          <td class="mono">${esc(d.matricola)}</td>
+          <td class="text-center">${esc(d.classe)}</td>
+          <td class="text-center">${esc(d.pesoKg)} kg</td>
+          <td class="text-center"><span class="badge ${d.remoteId === 'Sì' ? 'badge-ok' : 'badge-warn'}">${esc(d.remoteId)}</span></td>
+          <td class="text-center">${esc(d.inServizioDal)}</td>
+          <td class="text-center">${esc(d.fuoriServizioDal || '—')}</td>
+          <td>${esc(d.note)}</td>
+          <td class="text-right no-print" style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="openDroneModal('${d.id}')">Modifica</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('droni','${d.id}')">Elimina</button>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Flotta Droni (UAS)</h2><p>Elenco aeromobili in dotazione al Nucleo GEV.</p></div>
+            <button class="btn btn-green no-print" onclick="openDroneModal()">+ Aggiungi Drone</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th><th>Marca e modello</th><th>Matricola</th><th class="text-center">Classe</th>
+                  <th class="text-center">MTOM (kg)</th><th class="text-center">Remote ID</th>
+                  <th class="text-center">In servizio dal</th><th class="text-center">Fuori servizio dal</th>
+                  <th>Note</th><th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="10" class="text-center">Nessun drone registrato.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. PERSONALE
+    function renderPersonale() {
+      const rows = state.personale.map(p => `
+        <tr>
+          <td><strong>${esc(p.nome)}</strong></td>
+          <td>${esc(p.ruolo)}</td>
+          <td>${esc(p.contatto)}</td>
+          <td class="text-center">${esc(p.dal)}</td>
+          <td class="text-center">${esc(p.uscita || '—')}</td>
+          <td class="text-center"><span class="badge badge-info">${addYears(p.uscita || p.dal, 3)}</span></td>
+          <td>${esc(p.note)}</td>
+          <td class="text-right no-print" style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="openPersonaModal('${p.id}')">Modifica</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem('personale','${p.id}')">Elimina</button>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Personale (Piloti, Osservatori, Manutentori)</h2><p>Conservazione minima +3 anni calcolata automaticamente.</p></div>
+            <button class="btn btn-green no-print" onclick="openPersonaModal()">+ Aggiungi Persona</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome e cognome</th><th>Ruolo</th><th>Email / Telefono</th>
+                  <th class="text-center">Dal</th><th class="text-center">Uscita / cambio</th>
+                  <th class="text-center">Conservare fino al</th><th>Note</th><th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="8" class="text-center">Nessun personale registrato.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. TITOLI
+    function renderTitoli() {
+      const rows = state.titoli.map(t => {
+        const p = getPersona(t.personaId);
+        return `
+          <tr>
+            <td><strong>${esc(p ? p.nome : '—')}</strong></td>
+            <td>${esc(t.titolo)}</td>
+            <td class="mono">${esc(t.numero)}</td>
+            <td>${esc(t.rilasciatoDa)}</td>
+            <td class="text-center">${esc(t.data)}</td>
+            <td class="text-center">${expiryBadge(t.scadenza)}</td>
+            <td>${esc(t.note)}</td>
+            <td class="text-right no-print" style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="openTitoloModal('${t.id}')">Modifica</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('titoli','${t.id}')">Elimina</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Titoli, Qualifiche e Corsi</h2><p>Evidenziazione automatica: rosso se scaduto, giallo se scade entro 60 giorni.</p></div>
+            <button class="btn btn-green no-print" onclick="openTitoloModal()">+ Aggiungi Titolo</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Persona</th><th>Titolo / Corso</th><th>Numero</th><th>Rilasciato da</th>
+                  <th class="text-center">Data</th><th class="text-center">Scadenza</th>
+                  <th>Note / Archivio</th><th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="8" class="text-center">Nessun titolo registrato.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. VOLI (ALLEGATO B - LOGBOOK)
+    function renderVoli() {
+      const rows = state.voli.map(v => {
+        const p = getPersona(v.pilotaId);
+        const d = getDrone(v.droneId);
+        return `
+          <tr>
+            <td class="mono"><strong>${esc(v.numMissione)}</strong></td>
+            <td class="text-center">${esc(v.data)}</td>
+            <td class="text-center">${esc(v.oraDecollo)} - ${esc(v.oraAtterraggio || '—')}</td>
+            <td class="text-center"><strong>${esc(v.durataMin)} min</strong></td>
+            <td>${esc(p ? p.nome : '—')}</td>
+            <td>${esc(d ? d.marcaModello : '—')}</td>
+            <td class="text-center">${esc(v.batterie || '1')}</td>
+            <td>${esc(v.attivita)}</td>
+            <td class="text-center"><span class="badge ${v.eventoInsolito === 'Sì' ? 'badge-exp' : 'badge-ok'}">${esc(v.esito || 'Completata')}</span></td>
+            <td class="text-center"><span class="badge badge-info">${addYears(v.data, 3)}</span></td>
+            <td class="text-right no-print" style="white-space:nowrap;">
+              <button class="btn btn-gold btn-sm" onclick="printAllegatoB('${v.id}')">&#128424; Stampa Allegato B</button>
+              <button class="btn btn-outline btn-sm" onclick="openVoloModal('${v.id}')">Modifica</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('voli','${v.id}')">Elimina</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Registro delle Operazioni di Volo (Allegato B — Logbook)</h2>
+              <p>Conforme al REG. INT. N. PRCC-90-2026 e a UAS.SPEC.050 Reg. (UE) 2019/947.</p>
+            </div>
+            <button class="btn btn-green no-print" onclick="openVoloModal()">+ Registra Volo</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>N. Missione</th><th class="text-center">Data</th><th class="text-center">Orario</th>
+                  <th class="text-center">Durata</th><th>Pilota UAS</th><th>Drone</th>
+                  <th class="text-center">Batt.</th><th>Finalità</th>
+                  <th class="text-center">Esito</th><th class="text-center">Conserv. (+3a)</th>
+                  <th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="11" class="text-center">Nessuna missione registrata.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 8. MANUTENZIONI
+    function renderManutenzioni() {
+      const rows = state.manutenzioni.map(m => {
+        const d = getDrone(m.droneId);
+        return `
+          <tr>
+            <td class="text-center">${esc(m.data)}</td>
+            <td><strong>${esc(d ? d.nome : '—')}</strong></td>
+            <td class="text-center">${esc(m.oreVolo)} h</td>
+            <td>${esc(m.tipo)}</td>
+            <td>${esc(m.intervento)}</td>
+            <td>${esc(m.partiSostituite)}</td>
+            <td>${esc(m.eseguitoDa)}</td>
+            <td class="text-center">${expiryBadge(m.prossimaScadenza)}</td>
+            <td class="text-center"><span class="badge badge-info">${addYears(m.data, 3)}</span></td>
+            <td class="text-right no-print" style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="openManModal('${m.id}')">Modifica</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('manutenzioni','${m.id}')">Elimina</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Registro Manutenzioni</h2><p>Interventi su droni, batterie, eliche e accessori. Avviso scadenza a 60 giorni.</p></div>
+            <button class="btn btn-green no-print" onclick="openManModal()">+ Nuova Manutenzione</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-center">Data</th><th>Drone</th><th class="text-center">Ore</th>
+                  <th>Tipo</th><th>Intervento</th><th>Parti sostituite</th><th>Eseguito da</th>
+                  <th class="text-center">Prossima scadenza</th><th class="text-center">Conserv. (+3a)</th>
+                  <th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="10" class="text-center">Nessuna manutenzione registrata.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // 9. EVENTI
+    function renderEventi() {
+      const rows = state.eventi.map(e => {
+        const d = getDrone(e.droneId);
+        const p = getPersona(e.pilotaId);
+        return `
+          <tr>
+            <td class="text-center">${esc(e.data)} ${esc(e.ora)}</td>
+            <td>${esc(d ? d.nome : '—')}</td>
+            <td>${esc(p ? p.nome : '—')}</td>
+            <td><strong>${esc(e.tipo)}</strong></td>
+            <td>${esc(e.descrizione)}</td>
+            <td>${esc(e.azione)}</td>
+            <td class="text-center">${esc(e.chiusoIl || 'Aperto')}</td>
+            <td class="text-center"><span class="badge badge-info">${addYears(e.data, 3)}</span></td>
+            <td class="text-right no-print" style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="openEventoModal('${e.id}')">Modifica</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('eventi','${e.id}')">Elimina</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Eventi Tecnici od Operativi Insoliti</h2><p>Conservazione minima +3 anni dalla data dell'evento.</p></div>
+            <button class="btn btn-red no-print" onclick="openEventoModal()">+ Registra Evento</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-center">Data / Ora</th><th>Drone</th><th>Pilota</th><th>Tipo</th>
+                  <th>Descrizione</th><th>Azione intrapresa</th><th class="text-center">Chiuso il</th>
+                  <th class="text-center">Conserv. (+3a)</th><th class="text-right no-print">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="9" class="text-center">Nessun evento insolito registrato.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // STAMPA UFFICIALE ALLEGATO B (MODULO MISSIONE CON LOGHI E FIRME)
+    // =========================================================================
+    function printAllegatoB(voloId) {
+      const v = state.voli.find(x => x.id === voloId);
+      if (!v) return;
+      const p = getPersona(v.pilotaId);
+      const d = getDrone(v.droneId);
+      const nowStr = new Date().toLocaleString('it-IT');
+      const leftLogo = document.querySelectorAll('.logo-box svg')[0].outerHTML;
+      const rightLogo = document.querySelectorAll('.logo-box svg')[1].outerHTML;
+
+      const area = document.getElementById('allegato-b-print-area');
+      area.innerHTML = `
+        <div class="ab-sheet">
+          <div class="ab-header">
+            <div style="width:82px;">${leftLogo}</div>
+            <div class="ab-title">
+              <h2>COMUNE DI INVERNO E MONTELEONE</h2>
+              <h3>NUCLEO DI VIGILANZA AMBIENTALE (GEV) — REPARTO UAS (PV)</h3>
+              <p>Delibera del C.C. N. 36 del 25/11/2026 &bull; <strong>REG. INT. N. PRCC-90-2026</strong></p>
+              <p style="margin-top:6px; font-weight:bold; font-size:12px;">ALLEGATO B — REGISTRO DELLE OPERAZIONI DI VOLO (LOGBOOK)</p>
+            </div>
+            <div style="width:82px;">${rightLogo}</div>
+          </div>
+
+          <table class="ab-table">
+            <tr>
+              <td class="lbl">N. Missione:</td><td><strong>${esc(v.numMissione)}</strong></td>
+              <td class="lbl">Data:</td><td>${esc(v.data)}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Comune:</td><td>${esc(v.comune || 'Inverno e Monteleone')}</td>
+              <td class="lbl">Ente richiedente:</td><td>${esc(v.enteRichiedente || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Coordinate / Località:</td><td colspan="3">${esc(v.coordinate || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Orario decollo:</td><td>${esc(v.oraDecollo || '-')}</td>
+              <td class="lbl">Orario atterraggio:</td><td>${esc(v.oraAtterraggio || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Durata (min):</td><td>${esc(v.durataMin || '-')}</td>
+              <td class="lbl">Altezza max (m):</td><td>${esc(v.altezzaMax || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Compilato da / Pilota UAS:</td><td><strong>${esc(p ? p.nome : '-')}</strong></td>
+              <td class="lbl">Osservatore:</td><td>${esc(v.osservatore || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Drone utilizzato:</td><td>${esc(d ? d.marcaModello : '-')} (${esc(v.matricola || '-')})</td>
+              <td class="lbl">Numero batterie impiegate:</td><td>${esc(v.batterie || '1')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Finalità della missione:</td><td colspan="3">${esc(v.attivita || '-')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Esito missione:</td><td colspan="3">${esc(v.esito || 'Completata regolarmente')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Anomalie riscontrate:</td><td colspan="3">${esc(v.anomalie || 'Nessuna')}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Note operative:</td><td colspan="3">${esc(v.note || '-')}</td>
+            </tr>
+          </table>
+
+          <div class="ab-signatures">
+            <div class="ab-sig-box">
+              <div class="ab-sig-line">${esc(p ? p.nome : '')}</div>
+              <div><strong>Firma Pilota UAS</strong></div>
+            </div>
+            <div class="ab-sig-box">
+              <div class="ab-sig-line"></div>
+              <div><strong>Firma Responsabile Reparto UAS</strong></div>
+            </div>
+          </div>
+
+          <div class="ab-footer">
+            <div>REGOLAMENTO E LOGBOOK UAS NUCLEO GEV — PRCC-90-2026</div>
+            <div>Compilato da: ${esc(p ? p.nome : '-')} &bull; Generato il ${nowStr}</div>
+          </div>
+        </div>
+      `;
+
+      document.body.classList.add('printing-allegato-b');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-allegato-b'), 300);
+    }
+
+    function printCurrentView() {
+      document.body.classList.remove('printing-allegato-b');
+      window.print();
+    }
+
+    // =========================================================================
+    // MODAL & CRUD HELPERS
+    // =========================================================================
+    function field(name, label, value = '', type = 'text', options = null, full = false, attrs = '') {
+      let ctrl = '';
+      if (type === 'select') {
+        const opts = (options || []).map(o => `<option value="${esc(o.v)}" ${String(o.v) === String(value) ? 'selected' : ''}>${esc(o.l)}</option>`).join('');
+        ctrl = `<select name="${name}" ${attrs}>${opts}</select>`;
+      } else if (type === 'textarea') {
+        ctrl = `<textarea name="${name}" rows="2" ${attrs}>${esc(value)}</textarea>`;
+      } else {
+        ctrl = `<input type="${type}" name="${name}" value="${esc(value)}" ${attrs} />`;
+      }
+      return `<div class="form-group ${full ? 'full' : ''}"><label>${label}</label>${ctrl}</div>`;
+    }
+
+    function openModal(title, html, ctx) {
+      modalCtx = ctx;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-fields').innerHTML = html;
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      modalCtx = null;
+    }
+
+    function droneOpts() {
+      return [{ v: '', l: '— Seleziona drone —' }, ...state.droni.map(d => ({ v: d.id, l: `${d.nome} (${d.marcaModello})` }))];
+    }
+    function personaOpts() {
+      return [{ v: '', l: '— Seleziona persona —' }, ...state.personale.map(p => ({ v: p.id, l: p.nome }))];
+    }
+
+    function openOperatoreModal() {
+      const o = state.operatore;
+      openModal('Modifica Dati Operatore', [
+        field('denominazione', 'Denominazione', o.denominazione, 'text', null, true, 'required'),
+        field('codiceOperatore', 'Codice Operatore', o.codiceOperatore),
+        field('responsabile', 'Responsabile Reparto UAS', o.responsabile),
+        field('sedeLegale', 'Sede Legale', o.sedeLegale, 'text', null, true),
+        field('email', 'Email', o.email, 'email'),
+        field('telefono', 'Telefono', o.telefono),
+        field('assicurazione', 'Copertura Assicurativa', o.assicurazione, 'text', null, true)
+      ].join(''), { type: 'operatore' });
+    }
+
+    function openDichModal(id = null) {
+      const item = id ? state.operatore.dichiarazioni.find(x => x.id === id) : {};
+      openModal(id ? 'Modifica Dichiarazione' : 'Nuova Dichiarazione', [
+        field('tipo', 'Tipo', item.tipo || '', 'text', null, false, 'required'),
+        field('numero', 'Numero / Riferimento', item.numero || ''),
+        field('validaDal', 'Valida dal', item.validaDal || '', 'date'),
+        field('validaFinoAl', 'Valida fino al', item.validaFinoAl || '', 'date'),
+        field('condizioni', 'Condizioni da rispettare', item.condizioni || '', 'textarea', null, true)
+      ].join(''), { type: 'dichiarazioni', id });
+    }
+
+    function openDroneModal(id = null) {
+      const item = id ? state.droni.find(x => x.id === id) : { remoteId: 'Sì' };
+      openModal(id ? 'Modifica Drone' : 'Nuovo Drone', [
+        field('nome', 'Nome identificativo', item.nome || '', 'text', null, false, 'required'),
+        field('marcaModello', 'Marca e modello', item.marcaModello || '', 'text', null, false, 'required'),
+        field('matricola', 'Matricola', item.matricola || ''),
+        field('classe', 'Classe', item.classe || ''),
+        field('pesoKg', 'Peso max decollo (kg)', item.pesoKg || '', 'number', null, false, 'step="0.01"'),
+        field('remoteId', 'Identificazione remota attiva', item.remoteId || 'Sì', 'select', [{ v: 'Sì', l: 'Sì' }, { v: 'No', l: 'No' }]),
+        field('inServizioDal', 'In servizio dal', item.inServizioDal || '', 'date'),
+        field('fuoriServizioDal', 'Fuori servizio dal', item.fuoriServizioDal || '', 'date'),
+        field('note', 'Note', item.note || '', 'textarea', null, true)
+      ].join(''), { type: 'droni', id });
+    }
+
+    function openPersonaModal(id = null) {
+      const item = id ? state.personale.find(x => x.id === id) : {};
+      openModal(id ? 'Modifica Persona' : 'Nuova Persona', [
+        field('nome', 'Nome e cognome', item.nome || '', 'text', null, false, 'required'),
+        field('ruolo', 'Ruolo', item.ruolo || ''),
+        field('contatto', 'Email o telefono', item.contatto || '', 'text', null, true),
+        field('dal', 'Dal', item.dal || '', 'date'),
+        field('uscita', 'Uscita o cambio ruolo', item.uscita || '', 'date'),
+        field('note', 'Note', item.note || '', 'textarea', null, true)
+      ].join(''), { type: 'personale', id });
+    }
+
+    function openTitoloModal(id = null) {
+      const item = id ? state.titoli.find(x => x.id === id) : {};
+      openModal(id ? 'Modifica Titolo' : 'Nuovo Titolo', [
+        field('personaId', 'Persona', item.personaId || '', 'select', personaOpts(), false, 'required'),
+        field('titolo', 'Titolo o corso', item.titolo || '', 'text', null, false, 'required'),
+        field('numero', 'Numero', item.numero || ''),
+        field('rilasciatoDa', 'Rilasciato da', item.rilasciatoDa || ''),
+        field('data', 'Data rilascio', item.data || '', 'date'),
+        field('scadenza', 'Scadenza', item.scadenza || '', 'date'),
+        field('note', 'Note / Archivio', item.note || '', 'textarea', null, true)
+      ].join(''), { type: 'titoli', id });
+    }
+
+    function openVoloModal(id = null) {
+      const item = id ? state.voli.find(x => x.id === id) : {
+        numMissione: `MIS-2026-${String(state.voli.length + 3).padStart(3, '0')}`,
+        data: new Date().toISOString().split('T')[0],
+        comune: 'Inverno e Monteleone',
+        batterie: '1',
+        esito: 'Completata regolarmente',
+        eventoInsolito: 'No',
+        anomalie: 'Nessuna'
+      };
+      openModal(id ? 'Modifica Volo (Allegato B)' : 'Registra Nuovo Volo (Allegato B)', [
+        field('numMissione', 'N. Missione', item.numMissione || '', 'text', null, false, 'required'),
+        field('data', 'Data', item.data || '', 'date', null, false, 'required'),
+        field('comune', 'Comune', item.comune || ''),
+        field('enteRichiedente', 'Ente richiedente', item.enteRichiedente || ''),
+        field('coordinate', 'Coordinate / Località', item.coordinate || '', 'text', null, true),
+        field('oraDecollo', 'Orario decollo', item.oraDecollo || '', 'time'),
+        field('oraAtterraggio', 'Orario atterraggio', item.oraAtterraggio || '', 'time'),
+        field('durataMin', 'Durata (min)', item.durataMin || '', 'number'),
+        field('altezzaMax', 'Altezza max (m)', item.altezzaMax || '', 'number'),
+        field('pilotaId', 'Pilota remoto', item.pilotaId || '', 'select', personaOpts()),
+        field('osservatore', 'Osservatore', item.osservatore || '-'),
+        field('droneId', 'Drone', item.droneId || '', 'select', droneOpts(), false, 'onchange="autoFillMat(this.value)"'),
+        field('matricola', 'Matricola (auto)', item.matricola || ''),
+        field('batterie', 'N. batterie impiegate', item.batterie || '1', 'number'),
+        field('categoria', 'Categoria / Scenario', item.categoria || 'Open / STS-01'),
+        field('attivita', 'Attività / Finalità della missione', item.attivita || '', 'text', null, true),
+        field('esito', 'Esito missione', item.esito || 'Completata regolarmente'),
+        field('eventoInsolito', 'Evento insolito', item.eventoInsolito || 'No', 'select', [{ v: 'No', l: 'No' }, { v: 'Sì', l: 'Sì' }]),
+        field('anomalie', 'Anomalie riscontrate', item.anomalie || 'Nessuna', 'text', null, true),
+        field('note', 'Note operative', item.note || '', 'textarea', null, true)
+      ].join(''), { type: 'voli', id });
+    }
+
+    function autoFillMat(droneId) {
+      const d = getDrone(droneId);
+      const inp = document.querySelector('#modal-form input[name="matricola"]');
+      if (inp && d) inp.value = d.matricola || '';
+    }
+
+    function openManModal(id = null) {
+      const item = id ? state.manutenzioni.find(x => x.id === id) : { data: new Date().toISOString().split('T')[0], tornaInServizio: 'Sì' };
+      openModal(id ? 'Modifica Manutenzione' : 'Nuova Manutenzione', [
+        field('data', 'Data', item.data || '', 'date', null, false, 'required'),
+        field('droneId', 'Drone', item.droneId || '', 'select', droneOpts(), false, 'required'),
+        field('oreVolo', 'Ore volo', item.oreVolo || '', 'number', null, false, 'step="0.1"'),
+        field('tipo', 'Tipo manutenzione', item.tipo || ''),
+        field('intervento', 'Intervento eseguito', item.intervento || '', 'textarea', null, true),
+        field('partiSostituite', 'Parti sostituite', item.partiSostituite || ''),
+        field('eseguitoDa', 'Eseguito da', item.eseguitoDa || ''),
+        field('tornaInServizio', 'Torna in servizio', item.tornaInServizio || 'Sì', 'select', [{ v: 'Sì', l: 'Sì' }, { v: 'No', l: 'No' }]),
+        field('prossimaScadenza', 'Prossima scadenza', item.prossimaScadenza || '', 'date')
+      ].join(''), { type: 'manutenzioni', id });
+    }
+
+    function openEventoModal(id = null) {
+      const item = id ? state.eventi.find(x => x.id === id) : { data: new Date().toISOString().split('T')[0] };
+      openModal(id ? 'Modifica Evento' : 'Registra Evento', [
+        field('data', 'Data', item.data || '', 'date', null, false, 'required'),
+        field('ora', 'Ora', item.ora || '', 'time'),
+        field('droneId', 'Drone', item.droneId || '', 'select', droneOpts()),
+        field('pilotaId', 'Pilota', item.pilotaId || '', 'select', personaOpts()),
+        field('tipo', 'Tipo evento', item.tipo || '', 'text', null, true),
+        field('descrizione', 'Descrizione', item.descrizione || '', 'textarea', null, true),
+        field('azione', 'Azione intrapresa', item.azione || '', 'textarea', null, true),
+        field('chiusoIl', 'Chiuso il', item.chiusoIl || '', 'date')
+      ].join(''), { type: 'eventi', id });
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      if (!modalCtx) return;
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      if (modalCtx.type === 'operatore') {
+        state.operatore = { ...state.operatore, ...obj };
+      } else if (modalCtx.type === 'dichiarazioni') {
+        const list = state.operatore.dichiarazioni;
+        if (modalCtx.id) {
+          const idx = list.findIndex(x => x.id === modalCtx.id);
+          if (idx > -1) list[idx] = { ...list[idx], ...obj };
+        } else list.push({ id: uid('dic'), ...obj });
+      } else {
+        const list = state[modalCtx.type];
+        if (modalCtx.id) {
+          const idx = list.findIndex(x => x.id === modalCtx.id);
+          if (idx > -1) list[idx] = { ...list[idx], ...obj };
+        } else list.push({ id: uid(modalCtx.type.slice(0, 3)), ...obj });
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteItem(col, id) {
+      if (!window.confirm('Eliminare definitivamente questa voce?')) return;
+      if (col === 'dichiarazioni') {
+        state.operatore.dichiarazioni = state.operatore.dichiarazioni.filter(x => x.id !== id);
+      } else {
+        state[col] = state[col].filter(x => x.id !== id);
+      }
+      saveState('Voce eliminata');
+      render();
+    }
+
+    function resetDatabase() {
+      if (!window.confirm('Vuoi ripristinare i dati predefiniti del Nucleo GEV?')) return;
+      state = JSON.parse(JSON.stringify(defaultData));
+      saveState('Dati ripristinati');
+      render();
+    }
+
+    // BACKUP JSON & EXPORT CSV
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-gev-inverno-uas-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON esportato');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.droni || !parsed.voli) throw new Error('Invalid');
+          state = parsed;
+          saveState('Backup JSON importato');
+          render();
+        } catch {
+          showToast('File JSON non valido');
+        }
+      };
+      r.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportActiveCSV() {
+      const map = {
+        operatore: state.operatore.dichiarazioni,
+        droni: state.droni,
+        personale: state.personale,
+        titoli: state.titoli,
+        voli: state.voli,
+        manutenzioni: state.manutenzioni,
+        eventi: state.eventi
+      };
+      const rows = map[activeTab];
+      if (!rows || !rows.length) {
+        showToast('Seleziona una tab con dati per esportare in CSV');
+        return;
+      }
+      const headers = Object.keys(rows[0]);
+      const csv = [
+        headers.join(';'),
+        ...rows.map(row => headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(';'))
+      ].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gev-inverno-${activeTab}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV esportato');
+    }
+
+    // AVVIO
+    render();
+  </script>
+</body>
+</html>
+```
